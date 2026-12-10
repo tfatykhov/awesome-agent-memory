@@ -401,6 +401,7 @@ A curated collection of research papers on **memory systems for LLM-based agents
 | [Mem-Gallery](https://github.com/YuanchenBei/Mem-Gallery) | 103 | MIT | ACL 2026 Main ✅. Multimodal long-term conversational memory for MLLM agents. Last push Jan 2026 ⚠️. |
 | [STATE-Bench](https://github.com/microsoft/STATE-Bench) | 111 | MIT | Microsoft. Memory-agnostic enterprise workflows measuring whether an agent **improves with experience**, not whether it recalls a fact. Blog write-up in [Adjacent Research](#adjacent-research). |
 | [DolphinBench](https://github.com/mem0ai/dolphinbench) (Mem0) | 59 | Apache-2.0 | Memory measured through **task completion** over ~500k-token persona histories. Every task is verified to succeed with the history and fail without it, and submissions must report **cost and latency** with accuracy. ⚠️ Built by a memory vendor. |
+| [pastdotdev/benchmarks](https://github.com/pastdotdev/benchmarks) (past.dev) | 6 | MIT | BEAM harness (100 conversations, 100K–10M tokens, 2,000 questions) that saves every answer, evidence excerpt and judge verdict; `verify.py` recomputes the scores from the saved verdicts with no API key or model, and the memory system sits behind one adapter class, so other systems can be scored on the same data, prompts and judge. ⚠️ Built by a memory vendor. |
 
 ### Related Lists & Learning Resources
 
