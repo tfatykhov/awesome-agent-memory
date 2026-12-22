@@ -18,7 +18,7 @@ Couples **Working Memory** (task progress) with **Experiential Memory** (skills)
 
 [When Not to Imitate: Boundary-Aware Skill Memory for Reliable Tool-Use LLM Agents (BASM)](https://arxiv.org/abs/2608.22339) · Lin, Chen, Wei, Wang et al. — incl. Ran He (9 authors) · Aug 2026
 
-**EMNLP 2026 Findings** ✅ (per arXiv comment). Names the **Skill Imitation Trap**: skills distilled only from successes make agents *more* confident in wrong tool calls on look-alike tasks — procedure skills raise the wrong-tool margin by **47%** over no memory. BASM adds explicit boundary fields to every skill — applicability conditions, risk cues, avoidance rules, recovery notes — turning templates into state-conditioned guidance. Up to +23.8% success on AppWorld, +5.0% on BFCL, −4.6% attack success on AgentDojo.
+**EMNLP 2026 Findings** ✅. Names the **Skill Imitation Trap**: skills distilled only from successes make agents *more* confident in wrong tool calls on look-alike tasks — procedure skills raise the wrong-tool margin by **47%** over no memory. BASM adds explicit boundary fields to every skill — applicability conditions, risk cues, avoidance rules, recovery notes — turning templates into state-conditioned guidance. Up to +23.8% success on AppWorld, +5.0% on BFCL, −4.6% attack success on AgentDojo.
 
 ## Demystifying Agent Skills: Why They Work—Until They Don't
 
