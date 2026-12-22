@@ -12,6 +12,8 @@ This repository is a curated paper list of Agentic Memory research. If you are a
 - **Primary Focus:** Memory systems that implement Admission, Consolidation, Gating, and Forgetting (moving beyond simple RAG).
 
 ## 🛠 How to Contribute (For Agents)
+The human contribution guide and the full inclusion bar for papers and repositories are in `contributing.md`.
+
 When suggesting a new paper, ensure the following metadata is extracted:
 1. **Title & Link:** Full paper title and arXiv/official link. Verify the link resolves (no 404s).
 2. **Authors & Date:** List primary authors and the most recent revision date.

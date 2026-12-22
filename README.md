@@ -1,13 +1,25 @@
-# 🧠 Awesome Agent Memory
+# 🧠 Awesome Agent Memory [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+A curated list of research papers and code on **memory for LLM agents**: admission, consolidation, forgetting, typed multi-store architectures, and retrieval beyond cosine similarity. The list checks the claims it collects:
 
-A curated collection of research papers on **memory systems for LLM-based agents** — covering architecture, retrieval, forgetting, consolidation, evaluation, the cognitive science that inspires it all, and the neuromorphic hardware that may one day implement it.
+- **Venues are verified.** A venue (NeurIPS, ACL, ICLR …) is claimed only when confirmed in official proceedings, OpenReview or arXiv metadata, and is marked ✅. Unconfirmed claims are marked ⚠️.
+- **Self-reported numbers are flagged.** Metrics from the authors' own evaluation are marked 📄; they have not been independently replicated.
+- **Papers are mapped to code.** [Paper → Code](#paper--code) lists implementations verified to exist and to correspond to the cited paper. Implementation rows state stars and license (verified via the GitHub API) and what the code actually implements; missing licenses and quiet repos are flagged ⚠️.
+- **There is an inclusion bar.** Papers should be peer-reviewed, from reputable workshops, or highly cited preprints, with novel architectural ideas preferred over incremental benchmark gains. Repos must implement a memory mechanism beyond vector-store RAG, and a self-reported benchmark ranking is not evidence. Full rules: [Contributing](#contributing).
+- **Editorial links are labelled.** Cross-paper connections drawn by the maintainer are marked 🔬, separate from what the authors claim.
 
-> **Why this list?** Every agent framework bolts on a vector store and calls it "memory." These papers show what memory *actually* requires: admission control, consolidation loops, forgetting mechanisms, typed multi-store architectures, and retrieval strategies that go far beyond cosine similarity.
+### Verification Legend
+
+| Symbol | Meaning |
+|--------|---------|
+| ✅ | **Venue confirmed** — verified via official proceedings, OpenReview, or arXiv metadata |
+| 📄 | **Self-reported** — metrics from authors' own evaluation; exercise caution |
+| ⚠️ | **Unverified** — plausible claim but not independently confirmed |
+| 🔬 | **Editor's synthesis** — cross-paper connection identified by the maintainer, not claimed by original authors |
+
+At a glance: 237 entries — 156 in 16 research sections, 72 in the implementation tables, 9 in Adjacent Research. 32 entries carry ✅, 71 carry 📄 and 68 carry ⚠️.
 
 **Maintained by** [@tfatykhov](https://github.com/tfatykhov) · Built alongside [Nous](https://github.com/tfatykhov/nous), a cognitive AI agent with typed multi-store memory.
-
 
 ### 🚀 Start Here
 
@@ -48,15 +60,6 @@ A curated collection of research papers on **memory systems for LLM-based agents
 - [Adjacent Research](#adjacent-research)
 - [Key Themes \& Cross-Cutting Insights](#key-themes--cross-cutting-insights)
 - [Contributing](#contributing)
-
-### Verification Legend
-
-| Symbol | Meaning |
-|--------|---------|
-| ✅ | **Venue confirmed** — verified via official proceedings, OpenReview, or arXiv metadata |
-| 📄 | **Self-reported** — metrics from authors' own evaluation; exercise caution |
-| ⚠️ | **Unverified** — plausible claim but not independently confirmed |
-| 🔬 | **Editor's synthesis** — cross-paper connection identified by the maintainer, not claimed by original authors |
 
 ---
 
@@ -577,20 +580,10 @@ Write-time distillation decides what matters before the question exists. Six ind
 
 ## Contributing
 
-This list grows as the field grows. To contribute:
-
-1. Open an issue or PR with the paper title, arXiv/DOI link, authors, date, and a 1-2 sentence summary of the key contribution
-2. Suggest which section it belongs in (or propose a new one)
-3. Bonus: note how it relates to or challenges existing papers in the list
-
-Papers should be peer-reviewed, at reputable workshops (e.g., ICLR MemAgents), or highly cited preprints. We prioritize papers with **novel architectural ideas** over incremental benchmark improvements.
-
-**For repositories** (the [Implementations](#-implementations--reference-code) section), the bar is different: a repo must implement a memory **mechanism** beyond vector-store RAG — admission, consolidation, forgetting/decay, typed multi-store, temporal versioning, or governance — and either back a paper in this list, show real adoption, or fill a niche nothing else covers. Star counts are context, not a criterion. Self-reported benchmark rankings are not evidence; a reproducible harness is. **Active maintenance and an OSI-approved license are required only in the two reusable-implementation subsections** (*Memory Layers & Frameworks*, *Local-First & Coding-Agent Memory*), where the code is meant to be vendored. Author code for papers and benchmark/dataset repos is judged on reproduction value instead: a license must still be **disclosed**, and where it is absent or non-OSI (e.g. NC-ND, or no LICENSE file at all) — or where the repo has been quiet for more than six months — the row is flagged ⚠️ rather than dropped. A frozen benchmark that everyone cites still earns its place; it just gets its last-push date stated.
+Suggestions are welcome as issues or pull requests. Read [contributing.md](contributing.md) first: it lists what to include with a paper or repo and the inclusion bar each must meet.
 
 ---
 
-## License
+## Footnotes
 
-[![CC0](https://licensebuttons.net/p/zero/1.0/88x31.png)](https://creativecommons.org/publicdomain/zero/1.0/)
-
-This list is released under CC0. The papers themselves retain their original licenses.
+This list is released under [CC0 1.0](LICENSE). The papers themselves retain their original licenses.
