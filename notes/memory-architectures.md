@@ -6,7 +6,7 @@ The [Memory Architectures](../README.md#memory-architectures) tables in the READ
 
 [Memory as Middleware for Self-Improving AI Agents (ALTK-Evolve)](https://arxiv.org/abs/2609.32091) · Jayaram, Isahagian, Muthusamy, Thomas, Oum, Fang, Aravindan (IBM Research) · Sep 2026
 
-**Conditionally accepted to Middleware 2026** ✅ (per arXiv comment). Argues that bespoke, agent-welded memory is a *middleware* problem — memory should be a pluggable layer the way data access and messaging became. Names six systems challenges: two-sided pluggability, host-native interposition, multi-tenant isolation, **write-path consistency**, federated sharing *with provenance*, and lifecycle governance. ALTK-Evolve is the reference implementation. A vision paper — no headline benchmark — but the clearest systems-community framing of agent memory to date.
+Conditionally accepted to Middleware 2026 per the authors' arXiv comment. Argues that bespoke, agent-welded memory is a *middleware* problem — memory should be a pluggable layer the way data access and messaging became. Names six systems challenges: two-sided pluggability, host-native interposition, multi-tenant isolation, **write-path consistency**, federated sharing *with provenance*, and lifecycle governance. ALTK-Evolve is the reference implementation. A vision paper — no headline benchmark — but the clearest systems-community framing of agent memory to date.
 
 ## Metis: Memory Foundation Model
 
@@ -24,7 +24,7 @@ The first systematic study of the memory design that is actually **deployed by d
 
 [MAGE: Memory as Agent-Guided Exploration](https://arxiv.org/abs/2606.06090) · Chen, Lai, Feng, Han, Zhang, Lu, Li et al. · Jun 2026
 
-Argues semantic-similarity organization **mismatches execution-state dependencies** on long-horizon tasks — it fragments decision trajectories and mixes valid/erroneous traces. Stores interactions in a hierarchical **state tree**; agent state derives from the active root-to-current path (subgoal summaries + recent traces + branch hints). Four coupled ops: Grow, Compress, Maintain, Revise. **+7.8–20.4pp** task success on MemoryArena, **-55.1%** tokens 📄.
+**EMNLP 2026 Main** ✅ — Argues semantic-similarity organization **mismatches execution-state dependencies** on long-horizon tasks — it fragments decision trajectories and mixes valid/erroneous traces. Stores interactions in a hierarchical **state tree**; agent state derives from the active root-to-current path (subgoal summaries + recent traces + branch hints). Four coupled ops: Grow, Compress, Maintain, Revise. **+7.8–20.4pp** task success on MemoryArena, **-55.1%** tokens 📄.
 
 ## Mechanistic Attention Guidance for Agent Memory Refinement (AGMR)
 
@@ -42,7 +42,7 @@ Routes each query — factual lookup, relation-chain/current-state reasoning, or
 
 [PlugMem: A Task-Agnostic Plugin Memory Module](https://arxiv.org/abs/2603.03296) · Yang, Galley, Wang, Gao, Han, Zhai (Microsoft Research, UIUC) · Mar 2026
 
-Converts raw interactions into **propositional** (facts) + **prescriptive** (skills) knowledge, organized in a knowledge-centric memory graph. Knowledge — not entities or chunks — is the unit of memory access. Single plug-and-play module outperforms task-specific designs across 3 diverse benchmarks. Highest **information density**: more useful info per context token consumed 📄.
+**ICML 2026** ✅ — Converts raw interactions into **propositional** (facts) + **prescriptive** (skills) knowledge, organized in a knowledge-centric memory graph. Knowledge — not entities or chunks — is the unit of memory access. Single plug-and-play module outperforms task-specific designs across 3 diverse benchmarks. Highest **information density**: more useful info per context token consumed 📄.
 
 ## HeLa-Mem: Hebbian Learning and Associative Memory for LLM Agents
 
@@ -66,7 +66,7 @@ Biologically-grounded architecture with **six cognitive mechanisms**: sleep-phas
 
 [MemPro: Agentic Memory Systems as Evolvable Programs](https://arxiv.org/abs/2606.00619) · Liu, Wang, Wu, Huang, Tao, Song, Zhou, He (ECNU) · May 2026
 
-Treats the **entire** memory construction-retrieval (MCR) pipeline as an **evolvable program**, not just the memory bank. Maintains a version tree of runnable memory-system implementations; an Evolving Agent selects promising versions, diagnoses recurring failures, and synthesizes improved children via failure-mode-guided edit-debug refinement. Beats static and prompt-level evolving baselines on LongMemEval / LoCoMo / HotpotQA / NarrativeQA within a few iterations, with favorable performance-cost trade-off 📄. Code available. ⚠️ Preprint; venue unconfirmed.
+**EMNLP 2026 Main** ✅ — Treats the **entire** memory construction-retrieval (MCR) pipeline as an **evolvable program**, not just the memory bank. Maintains a version tree of runnable memory-system implementations; an Evolving Agent selects promising versions, diagnoses recurring failures, and synthesizes improved children via failure-mode-guided edit-debug refinement. Beats static and prompt-level evolving baselines on LongMemEval / LoCoMo / HotpotQA / NarrativeQA within a few iterations, with favorable performance-cost trade-off 📄. Code available.
 
 ## H-Mem (Yu & Fang): Evolving & Retrieving Agent Memory via a Hybrid Structure
 
@@ -84,7 +84,7 @@ Extends agent memory to **long-horizon mobile GUI agents**. Introduces **Context
 
 [Multi-Head Recurrent Memory Agents](https://arxiv.org/abs/2607.01523) · Li, Yeh, Li · Jul 2026
 
-Diagnoses why recurrent memory agents degrade at long context: decomposing performance into **capture** vs **retention** shows retention collapse is the dominant bottleneck, caused by treating memory as one monolithic text block that every update risks overwriting. **Multi-Head Recurrent Memory (MHM)** partitions memory into independent heads with a stage-wise select-then-update strategy — only one head updates per step, the rest are structurally shielded. The **MHM-LRU** instantiation is training-free and lifts RULER-HQA retention at 896K tokens from <30% to **73.96%**. Architecture, not model behavior, is the lever. 📄 ⚠️ Preprint.
+**NeurIPS 2026** ✅ — Diagnoses why recurrent memory agents degrade at long context: decomposing performance into **capture** vs **retention** shows retention collapse is the dominant bottleneck, caused by treating memory as one monolithic text block that every update risks overwriting. **Multi-Head Recurrent Memory (MHM)** partitions memory into independent heads with a stage-wise select-then-update strategy — only one head updates per step, the rest are structurally shielded. The **MHM-LRU** instantiation is training-free and lifts RULER-HQA retention at 896K tokens from <30% to **73.96%**. Architecture, not model behavior, is the lever. 📄
 
 ## Panini: Continual Learning in Token Space via Structured Memory
 

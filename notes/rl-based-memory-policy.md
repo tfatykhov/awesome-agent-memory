@@ -12,7 +12,7 @@ A memory operation's value is unobservable when taken — but memory ops leave *
 
 [Memory-R2: Fair Credit Assignment for Long-Horizon Memory-Augmented LLM Agents](https://arxiv.org/abs/2605.21768) · Yan, Bahloul, Nie, Schwarzmann, Trivisonno, Tresp, Ma · May 2026
 
-Identifies a fundamental flaw in GRPO for memory-RL: once rollouts write different memories, they no longer share the same effective environment, so trajectory-level group comparisons are *unfair*. Introduces **LoGo-GRPO** (Local + Global) — global keeps end-to-end long-horizon reward; local re-rollouts compare memory-op outcomes from the same intermediate state. Shared-parameter co-learning for fact extractor + memory manager. Progressive curriculum 8→16→32 sessions.
+**NeurIPS 2026** ✅ — Identifies a fundamental flaw in GRPO for memory-RL: once rollouts write different memories, they no longer share the same effective environment, so trajectory-level group comparisons are *unfair*. Introduces **LoGo-GRPO** (Local + Global) — global keeps end-to-end long-horizon reward; local re-rollouts compare memory-op outcomes from the same intermediate state. Shared-parameter co-learning for fact extractor + memory manager. Progressive curriculum 8→16→32 sessions.
 
 ## What Training Data Teaches RL Memory Agents: Curriculum Effects in Memory-Augmented QA
 

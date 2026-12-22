@@ -12,4 +12,4 @@ Takes one specific mechanism from **western scrub jay** episodic memory — **pe
 
 [Beyond Fact Retrieval: Episodic Memory for RAG with Generative Semantic Workspaces (GSW)](https://arxiv.org/abs/2511.07587) · Rajesh, Holur, Duan, Chong, Roychowdhury (UCLA) · Nov 2025
 
-**AAAI 2026 Oral** ✅. Neuro-inspired structured episodic memory: an *Operator* maps incoming text to semantic structures (actors, roles, states, space-time anchors) and a *Reconciler* merges them into a persistent workspace that enforces temporal, spatial and logical coherence. Up to 20% over RAG baselines on EpBench (100k–1M tokens) with 51% fewer query-time context tokens 📄 (self-reported).
+**AAAI 2026** ✅ (Oral per the authors' arXiv comment). Neuro-inspired structured episodic memory: an *Operator* maps incoming text to semantic structures (actors, roles, states, space-time anchors) and a *Reconciler* merges them into a persistent workspace that enforces temporal, spatial and logical coherence. Up to 20% over RAG baselines on EpBench (100k–1M tokens) with 51% fewer query-time context tokens 📄 (self-reported).
