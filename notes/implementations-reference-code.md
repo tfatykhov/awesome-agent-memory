@@ -12,15 +12,15 @@ Memory, knowledge, and skills in **one virtual filesystem** (`viking://`): scope
 
 ### ClickHouse/loom
 
-[ClickHouse/loom](https://github.com/ClickHouse/loom) · 294 · Apache-2.0
+[ClickHouse/loom](https://github.com/ClickHouse/loom) · 397 · Apache-2.0
 
 **Write-time revision with governance**, as a self-hosted MCP/HTTP server on ClickHouse: [eligible writes are checked against scoped peers](https://loom.clickhouse.com/docs/features/memory/conflicts-and-refusal#how-a-write-is-judged) with deterministic rules and embeddings. A restatement can merge, a near-duplicate can be marked, and a contradiction can be [flagged for review](https://loom.clickhouse.com/docs/use-cases/multi-agent#test-a-conflict-in-shared-agent-memory) under the namespace policy. Pins and blacklist rules can refuse a write. Every change is an append-only version with provenance, and search abstains below a gate calibrated to the embedder. Governance is first-class: content-hashed audit rows sealed into an hourly hash chain, point-in-time namespace rollback, and an erasure saga that ends in a residue census over every table holding memory content. Results in the repo, with harnesses: LongMemEval-S, LoCoMo, MemoryAgentBench 📄. ⚠️ Young repo (created Oct 2026) and the row was submitted by its lead contributor. Meaningful extraction and the [background conflict resolver](https://loom.clickhouse.com/docs/features/memory/conflicts-and-refusal#the-conflict-resolver) need a configured LLM.
 
 ### QuoteMem
 
-[QuoteMem](https://github.com/QuoteMem/QuoteMem) · 31 · MIT
+[QuoteMem](https://github.com/QuoteMem/QuoteMem) · 46 · MIT
 
-Every memory is a short statement tied by **UTF-8 byte ranges** to the message words it came from, so an answer can be traced to its source. **Temporal versioning**: an update writes a new version and closes the old one; history stays readable through `/memory/history`. **Forgetting with tombstones**: a two-step prepare/confirm call takes the fact out of search, history, provenance and the memory list, withholds its quoted words, and leaves a tombstone that the write review checks later restatements against. **Governance**: before a write, a review step compares the candidate with the memories it may update, and each decision is stored with the neighbour snapshot it was made against. One local HTTP service, with an MCP server and plugins, shared by Claude Code, Codex CLI, Cursor, DSH and other agents. ⚠️ Young (repo created Nov 2026, 24★, single author) and the row was submitted by its author; no independent benchmark. Writes and forgetting depend on model calls: the default setup needs a DashScope (Alibaba Cloud Model Studio) API key for the extraction/judge and embedding models, so it is not a fully offline store.
+Every memory is a short statement tied by **UTF-8 byte ranges** to the message words it came from, so an answer can be traced to its source. **Temporal versioning**: an update writes a new version and closes the old one; history stays readable through `/memory/history`. **Forgetting with tombstones**: a two-step prepare/confirm call takes the fact out of search, history, provenance and the memory list, withholds its quoted words, and leaves a tombstone that the write review checks later restatements against. **Governance**: before a write, a review step compares the candidate with the memories it may update, and each decision is stored with the neighbour snapshot it was made against. One local HTTP service, with an MCP server and plugins, shared by Claude Code, Codex CLI, Cursor, DSH and other agents. ⚠️ Young (repo created Nov 2026, single author) and the row was submitted by its author; no independent benchmark. Writes and forgetting depend on model calls: the default setup needs a DashScope (Alibaba Cloud Model Studio) API key for the extraction/judge and embedding models, so it is not a fully offline store.
 
 ### Axonio (fork of Axoniodev/ClawDB, 11★)
 
@@ -82,6 +82,8 @@ Rust, Git-backed Markdown knowledge base for agents (CLI, HTTP API, MCP) built a
 
 [sqlite-graph-memory](https://github.com/tonydzi/sqlite-graph-memory) · 18 · MIT
 
+⚠️ Repository unreachable (404) as of Dec 2026; star count is the last one seen.
+
 Markdown-vault memory in one SQLite file built around **close, don't overwrite**: a note's `superseded_by` frontmatter is followed at retrieval to the note that replaced it, and the repo publishes a paste-in **bi-temporal spec** (`valid_from` / `valid_to` / `superseded_by`) for any record an agent writes, plus a design note for bi-temporal graph edges. Retrieval uses vectors for entry points, the user's own **[[wikilinks]]** as the graph (no entity extraction), and cross-encoder rerank; a Stop hook writes a zero-token per-turn ledger. Ships memory-bench v0.1 (202 synthetic notes, 91 questions incl. unanswerable ones) recomputed in CI and publishes its own losses — superseded decisions are **still cited 6/6**, so the supersession mechanism is not yet closing the gap. MCP server (`sgm-mcp`), PyPI. ⚠️ Bi-temporal edges are specified, not yet the default path.
 
 ### Lockstep
@@ -116,7 +118,7 @@ One local SQLite store shared by Claude Code, Codex, Cursor, Gemini CLI, Copilot
 
 ### Particles
 
-[Particles](https://github.com/LinkedParticles/particles-engine-py) · 4 · Apache-2.0
+[Particles](https://github.com/LinkedParticles/particles-engine-py) · 5 · Apache-2.0
 
 Built for memory that has to be audited later, so **nothing is overwritten**: every write supersedes or retracts, and each claim keeps its source bytes, assertion time, a typed uncertainty kind, and a confidence **re-weighted at query time** by a per-source trust policy rather than baked into the record. Contradictions are emitted as lint findings and reviewed *into* that policy instead of auto-resolved; `--as-of` replays the store's own assertion-time history. One SQLite file, with CLI, HTTP, and an MCP server whose write tools are opt-in.
 
