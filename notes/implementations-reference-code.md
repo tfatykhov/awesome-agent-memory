@@ -18,7 +18,7 @@ Memory, knowledge, and skills in **one virtual filesystem** (`viking://`): scope
 
 ### QuoteMem
 
-[QuoteMem](https://github.com/QuoteMem/QuoteMem) · 46 · MIT
+[QuoteMem](https://github.com/QuoteMem/QuoteMem) · 89 · MIT
 
 Every memory is a short statement tied by **UTF-8 byte ranges** to the message words it came from, so an answer can be traced to its source. **Temporal versioning**: an update writes a new version and closes the old one; history stays readable through `/memory/history`. **Forgetting with tombstones**: a two-step prepare/confirm call takes the fact out of search, history, provenance and the memory list, withholds its quoted words, and leaves a tombstone that the write review checks later restatements against. **Governance**: before a write, a review step compares the candidate with the memories it may update, and each decision is stored with the neighbour snapshot it was made against. One local HTTP service, with an MCP server and plugins, shared by Claude Code, Codex CLI, Cursor, DSH and other agents. ⚠️ Young (repo created Nov 2026, single author) and the row was submitted by its author; no independent benchmark. Writes and forgetting depend on model calls: the default setup needs a DashScope (Alibaba Cloud Model Studio) API key for the extraction/judge and embedding models, so it is not a fully offline store.
 
@@ -80,9 +80,7 @@ Rust, Git-backed Markdown knowledge base for agents (CLI, HTTP API, MCP) built a
 
 ### sqlite-graph-memory
 
-[sqlite-graph-memory](https://github.com/tonydzi/sqlite-graph-memory) · 18 · MIT
-
-⚠️ Repository unreachable (404) as of Dec 2026; star count is the last one seen.
+[sqlite-graph-memory](https://github.com/tonydzi/sqlite-graph-memory) · 20 · MIT
 
 Markdown-vault memory in one SQLite file built around **close, don't overwrite**: a note's `superseded_by` frontmatter is followed at retrieval to the note that replaced it, and the repo publishes a paste-in **bi-temporal spec** (`valid_from` / `valid_to` / `superseded_by`) for any record an agent writes, plus a design note for bi-temporal graph edges. Retrieval uses vectors for entry points, the user's own **[[wikilinks]]** as the graph (no entity extraction), and cross-encoder rerank; a Stop hook writes a zero-token per-turn ledger. Ships memory-bench v0.1 (202 synthetic notes, 91 questions incl. unanswerable ones) recomputed in CI and publishes its own losses — superseded decisions are **still cited 6/6**, so the supersession mechanism is not yet closing the gap. MCP server (`sgm-mcp`), PyPI. ⚠️ Bi-temporal edges are specified, not yet the default path.
 
@@ -112,7 +110,7 @@ Append-only, content-addressed **decision** log for dev teams: every change is a
 
 ### NeoCore
 
-[NeoCore](https://github.com/VincentPorquet777/neocore) · 7 · Apache-2.0
+[NeoCore](https://github.com/VincentPorquet777/neocore) · 9 · Apache-2.0
 
 One local SQLite store shared by Claude Code, Codex, Cursor, Gemini CLI, Copilot CLI and Hermes through hooks and MCP. **Governance before ranking**: scopes, revocation, audited erasure, edited messages (latest revision only) and abandoned branches are filters applied before recall ranks anything, so a forbidden message cannot rank its way in; messages are immutable rows with an append-only access log. Recall is hybrid BM25 + local bge-small embeddings, **makes no LLM calls**, and returns verbatim, dated excerpts with a receipt to the source message. **Consolidation**: a background "sleep" pass judges groups of near-duplicate facts and retires superseded ones (newest wins); every verdict can be undone. Harness in `evals/`: LoCoMo 87.5%, LongMemEval-S 89.6% (gpt-4.1-mini reader) 📄. ⚠️ Young (repo created Oct 2026, 7★) and the row was submitted by its author; recall settings were tuned on pilots of the same benchmarks; fact formation and sleep call a model through the user's own Claude or Codex sign-in.
 
@@ -124,7 +122,7 @@ Built for memory that has to be audited later, so **nothing is overwritten**: ev
 
 ### Somnia
 
-[Somnia](https://github.com/Cliping2077/somnia) · 3 · MPL-2.0 (core), MIT (adapters)
+[Somnia](https://github.com/Cliping2077/somnia) · 4 · MPL-2.0 (core), MIT (adapters)
 
 Local-first consolidation for coding agents (Claude Code, Codex, Gemini CLI, Cursor, Windsurf, any MCP client). Idle conversations are consolidated into memories, and a memory is only kept if its **source quote is verified** against the conversation; each memory carries a **scope** (project and client) and a snapshot, so a wrong one can be reviewed, removed or rolled back in a local journal. Plain files, no server, **no model called by default** (consolidation uses a model only if you enable one); optional hooks inject stored project rules into new sessions. Self-reported and small: a 6-task × 3-run synthetic A/B on rule-following (27 violations with no memory, 5 with Somnia, 2 with a hand-written AGENTS.md) and an archived 12-question pilot; no adoption yet (author's own project).
 
