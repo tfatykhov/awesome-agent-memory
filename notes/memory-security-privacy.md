@@ -2,6 +2,12 @@
 
 The [Memory Security & Privacy](../README.md#memory-security--privacy) tables in the README show shortened descriptions. This file keeps the full text of every entry that was shortened, as it stood before shortening. Verification symbols: ✅ venue confirmed, 📄 self-reported, ⚠️ unverified, 🔬 editor's synthesis (see the [legend](../README.md#verification-legend)).
 
+## Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents
+
+[Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents](https://arxiv.org/abs/2612.07857) · El Yagoubi, Quintero, Al Mallah · Dec 2026
+
+Self-evolving agents write procedures and memory notes from their own interactions and reuse them on later requests, but nothing restricts a lesson learned while serving one authorization context to that context — learned behavior acts as **ambient authority**. With **no attacker**, no poisoned data, and feedback rewarding task completion only, six generations of learning multiplied **policy-denied releases 1.7–3.2×** across six open models (7B–32B), with 59–79% of the final increase already present after the first consolidation into memory notes. The proposed fix, **policy-key confinement**, binds each learned artifact to the policy key of its source episode (authenticated role, declared purpose, consent state), derives labels by intersection, and filters by label before ranking; confined agents matched the pre-learning agent in all 3,672 comparisons outside learned keys, at a cost of 2–8 points of raw task completion. 📄 [Code](https://github.com/yagobski/EvoPrivacy)
+
 ## BMA: Backchain Memory Attacks Create Unauthorized Control Paths in LLM Agents
 
 [BMA: Backchain Memory Attacks Create Unauthorized Control Paths in LLM Agents](https://arxiv.org/abs/2609.32186) · Fan, Gao, Tang, Bissyandé, Zhang · Sep 2026
